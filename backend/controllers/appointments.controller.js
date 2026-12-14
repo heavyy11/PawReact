@@ -409,8 +409,21 @@ exports.getAppointments = (req, res) => {
         a.*,
         p.pet_name,
         s.first_name AS staff_first_name,
-        s.last_name AS staff_last_name
-    FROM appointments a
+                    s.last_name AS staff_last_name,
+
+            CONCAT_WS(', ',
+                (SELECT GROUP_CONCAT(DISTINCT sp.package_name SEPARATOR ', ')
+                   FROM appointment_services aps
+                   JOIN service_package sp ON sp.package_id = aps.package_id
+                  WHERE aps.appointment_id = a.appointment_id),
+                (SELECT GROUP_CONCAT(DISTINCT sm.service_name SEPARATOR ', ')
+                   FROM appointment_services aps
+                   JOIN service_menu sm ON sm.service_id = aps.service_id
+                  WHERE aps.appointment_id = a.appointment_id
+                    AND aps.package_id IS NULL)
+            ) AS items
+
+        FROM appointments a
     JOIN pet p
         ON a.pet_id = p.pet_id
     LEFT JOIN staff s
@@ -908,7 +921,19 @@ exports.getCalendarAppointments = (req, res) => {
 
             CONCAT(u.first_name,' ',u.last_name) AS owner,
 
-            CONCAT(s.first_name,' ',s.last_name) AS groomer
+            CONCAT(s.first_name,' ',s.last_name) AS groomer,
+
+            CONCAT_WS(', ',
+                (SELECT GROUP_CONCAT(DISTINCT sp.package_name SEPARATOR ', ')
+                   FROM appointment_services aps
+                   JOIN service_package sp ON sp.package_id = aps.package_id
+                  WHERE aps.appointment_id = a.appointment_id),
+                (SELECT GROUP_CONCAT(DISTINCT sm.service_name SEPARATOR ', ')
+                   FROM appointment_services aps
+                   JOIN service_menu sm ON sm.service_id = aps.service_id
+                  WHERE aps.appointment_id = a.appointment_id
+                    AND aps.package_id IS NULL)
+            ) AS items
 
         FROM appointments a
 
@@ -946,7 +971,9 @@ exports.getCalendarAppointments = (req, res) => {
 
             owner: event.owner,
 
-            groomer: event.groomer
+            groomer: event.groomer,
+
+            items: event.items
 
         }));
 
