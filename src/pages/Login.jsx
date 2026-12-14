@@ -76,9 +76,9 @@ export default function Login() {
             </form>
             <p className="switch-page">
               Don't have an account?
-              <Link to="/register">Register</Link>
+              <Link to="/registration.html">Register</Link>
             </p>
-            <Link to="/admin" className="admin-access">
+            <Link to="/admin/admin-login.html" className="admin-access">
               Admin Login
             </Link>
           </div>

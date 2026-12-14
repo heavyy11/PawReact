@@ -32,7 +32,7 @@ export default function HomeBookingSteps() {
           </div>
         ))}
       </div>
-      <Link className="btn-primary" to="/login">
+      <Link className="btn-primary" to="/login.html">
         Schedule Now
       </Link>
     </section>

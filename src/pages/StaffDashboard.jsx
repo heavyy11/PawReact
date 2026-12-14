@@ -47,7 +47,7 @@ function OverviewCard({ entry }) {
           {date} • {time}
         </span>
         <span>Status: {status}</span>
-        <Link className="small-btn" to={'/customer/booking/summary?' + query}>
+        <Link className="small-btn" to={'/customer/booking-summary.html?' + query}>
           View
         </Link>
       </div>
@@ -111,7 +111,7 @@ export default function StaffDashboard() {
         <section className="appointments-overview">
           <div className="overview-header">
             <h2>Upcoming Appointments</h2>
-            <Link className="main-btn" to="/customer/booking/summary">
+            <Link className="main-btn" to="/customer/booking-summary.html">
               Add Appointment
             </Link>
           </div>

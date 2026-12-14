@@ -21,10 +21,10 @@ export function useAuthForm(page) {
     if (!register && !admin) window.alert('Login successful')
     navigate(
       register
-        ? '/login'
+        ? '/login.html'
         : admin
-          ? '/admin/dashboard'
-          : '/customer/dashboard',
+          ? '/admin/admin-dashboard.html'
+          : '/customer/dashboard-dev.html',
     )
   })
 

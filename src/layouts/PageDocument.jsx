@@ -21,7 +21,7 @@ export default function PageDocument({ title, stylesheets, bodyAttributes, child
   useLayoutEffect(() => {
     window.scrollTo(0, 0)
     if (
-      !['/login', '/register', '/admin', '/admin'].includes(pathname)
+      !['/login.html', '/registration.html', '/admin/admin-login.html', '/admin'].includes(pathname)
     ) {
       sessionStorage.setItem('lastPage', pathname + window.location.search)
     }
