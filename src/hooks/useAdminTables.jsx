@@ -53,7 +53,7 @@ const configuration = {
     path: '/api/services',
     all: '/admin/all',
     key: 'service_id',
-    url: 'service-form-edit',
+    url: 'services/edit',
     values: (item) => [
       item.service_id,
       item.service_name,
@@ -68,7 +68,7 @@ const configuration = {
     path: '/api/packages',
     all: '/admin/all',
     key: 'package_id',
-    url: 'package-form-edit',
+    url: 'packages/edit',
     values: (item) => [
       item.package_id,
       item.package_name,
@@ -82,7 +82,7 @@ const configuration = {
     path: '/api/admin/groomers',
     all: '/all',
     key: 'staff_id',
-    url: 'admin-staff-form-edit',
+    url: 'staff/edit',
     values: (item) => [
       item.staff_id,
       fullName(item),
@@ -122,7 +122,7 @@ function useCatalogTable(type, search = '', view) {
                 </button>
               )}
               {!restore && (
-                <Link className="edit-btn" to={`/admin/${config.url}.html?id=${id}`}>
+                <Link className="edit-btn" to={`/admin/${config.url}?id=${id}`}>
                   Edit
                 </Link>
               )}
@@ -317,6 +317,7 @@ export function useAdminAppointments() {
                 date.toLocaleDateString(),
                 date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
                 groomerName(item),
+                item.items || '—',
                 <span className={`status-badge ${formatStatus(item.status)}`}>{item.status}</span>,
                 payment,
                 '₱' + item.total_price,
@@ -345,7 +346,7 @@ export function useAdminAppointments() {
           )
         })
       ) : (
-        <EmptyRow columns={10} resource={resource} />
+        <EmptyRow columns={11} resource={resource} />
       ),
     ),
   }
